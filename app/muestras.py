@@ -1,5 +1,6 @@
 import hashlib
 import random
+import secrets
 
 
 def huella_de_ficha_ficticia():
