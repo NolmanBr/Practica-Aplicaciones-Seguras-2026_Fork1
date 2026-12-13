@@ -9,6 +9,16 @@ permissions:
   contents: read 
  
 jobs: 
+  dependencias: 
+    runs-on: ubuntu-latest 
+    steps: 
+      - uses: actions/checkout@v4 
+      - uses: actions/setup-python@v5 
+        with: 
+          python-version: "3.12" 
+      - run: pip install pip-audit 
+      - run: pip-audit -r requirements.txt
+
   sast: 
     runs-on: ubuntu-latest 
     steps: 
@@ -31,15 +41,7 @@ jobs:
         env: 
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
  
-  dependencias: 
-    runs-on: ubuntu-latest 
-    steps: 
-      - uses: actions/checkout@v4 
-      - uses: actions/setup-python@v5 
-        with: 
-          python-version: "3.12" 
-      - run: pip install pip-audit 
-      - run: pip-audit -r requirements.txt
+
   imagen: 
     needs: [sast, secretos, dependencias] 
     runs-on: ubuntu-latest 
