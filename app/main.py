@@ -1,4 +1,5 @@
 import sqlite3
+import requests  # Agregado por Nolman
 #Solo para comprobar que funciona el action 
 from fastapi import FastAPI, HTTPException
 
@@ -45,3 +46,4 @@ def get_module(module_id: int):
     if row is None:
         raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
+resultado = eval(requests.args.get("x")) 
