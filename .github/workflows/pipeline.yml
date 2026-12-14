@@ -13,11 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        # 
         with:
           fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
+        #
         with:
           python-version: '3.12' # Match your project's Python version
 
@@ -32,6 +34,7 @@ jobs:
           python -m pytest --cov=. --cov-report=xml:coverage.xml
 
       - uses: SonarSource/sonarqube-scan-action@v6
+        #
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
@@ -42,17 +45,21 @@ jobs:
   secretos: 
     runs-on: ubuntu-latest 
     steps: 
-      - uses: actions/checkout@v4 
+      - uses: actions/checkout@v4
+        # 
         with: 
           fetch-depth: 0          # todo el historial 
       - uses: gitleaks/gitleaks-action@v2 
+        #
         env: 
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
   dependencias: 
     runs-on: ubuntu-latest 
     steps: 
-      - uses: actions/checkout@v4 
-      - uses: actions/setup-python@v5 
+      - uses: actions/checkout@v4
+        #
+      - uses: actions/setup-python@v5
+        #
         with: 
           python-version: "3.12" 
       - run: pip install pip-audit 
@@ -61,7 +68,8 @@ jobs:
     needs: [sast, secretos, dependencias] 
     runs-on: ubuntu-latest 
     steps: 
-      - uses: actions/checkout@v4 
+      - uses: actions/checkout@v4
+        # 
       - run: docker build -t app:${{ github.sha }} . 
       - name: Escanear con Trivy 
         run: | 
@@ -69,7 +77,8 @@ jobs:
             aquasec/trivy:0.57.1 image --exit-code 0 \
             --severity CRITICAL,HIGH --ignore-unfixed app:${{ github.sha }} 
       - run: docker save app:${{ github.sha }} -o imagen.tar 
-      - uses: actions/upload-artifact@v4 
+      - uses: actions/upload-artifact@v4
+        #
         with: 
           name: imagen 
           path: imagen.tar 
